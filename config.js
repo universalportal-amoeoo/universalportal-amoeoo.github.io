@@ -6,7 +6,7 @@ window.PORTAL_CONFIG = {
   /* No payment provider is used. Tokens are granted by hand by the operator (demo only). */
   payments: "demo",
   /* Client-side gate: SHA-256 hex compared in assets/gate.js. The password is not stored here. This is not real security. */
-  gate: { hash: "aa933cdbeb7ad47d5f5c712e38c04fb39db60e541c4b4c26bceb77a7f6e182fc" },
+  gate: { hash: "426a4fb059b10945a42555154a184b735c9351e092f2c1f5b08785c17207e073" },
   /* Giscus comments: Discussions on this repo, Announcements category, mapped by pathname. */
   giscus: {
     repo: "universalportal-amoeoo/universalportal-amoeoo.github.io",
