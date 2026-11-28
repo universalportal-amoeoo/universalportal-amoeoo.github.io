@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans &amp; tokens (DEMO) · Universal Portal</title>
+<meta name="description" content="Tokens are the quota for tenant requests: 1 token = 1 request. New users can register for a plan on this page. This is a demo: no payment provider is ">
+
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><header class="topbar"><div class="in">
+<a class="brand" href="/">Universal Portal</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/" aria-current="page">Plans &amp; tokens</a></li><li><a href="/account/">Account lookup</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li><li><a href="/monitoring/">Monitoring provision</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Universal Portal</p>
+<h1>Plans &amp; tokens (DEMO)</h1>
+<p class="ver"><a href="/history/">v2 · 28 Nov 2026, 10:15 PM AEDT</a></p>
+<p class="lede">Tokens are the quota for tenant requests: 1 token = 1 request. New users can register for a plan on this page. This is a demo: no payment provider is connected and no money changes hands. Aung approves each registration and sets privilege and tokens by hand.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#test">Demo only</a></li><li><a href="#buy">Choose a plan</a></li><li><a href="#register">Register for a plan</a></li><li><a href="#table">Plan table</a></li><li><a href="#open">Open decisions</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+<section class="card" id="test"><h2>Demo only</h2><div class="notice"><span class="test">DEMO / TEST MODE.</span> Nothing on this site takes real money and no payment provider is connected. “Buy (demo)” only opens an email asking Aung for tokens; he grants them by hand.</div><div class="notice"><span class="test">Aung approves every registration.</span> He sets your privilege and your starting tokens himself. The plan you pick is a request only; it does not grant tokens automatically. Payment is demo only: there is nothing to pay, and no payment provider is connected.</div><p>New users: press <strong>Register for this plan</strong> to fill the form below, then Submit. That opens a <code>REGISTER</code> email to <code>calamaro+register@mail.grokbot.com</code> with the plan already filled in. The same form, without a plan choice, is on <a href="/register/">Register</a>.</p><p>Existing users: enter your account ID and press <strong>Buy (demo)</strong> to ask Aung for more tokens. That is also a demo email, not a payment.</p><p>Never send a card number, password or any credential by email. There is nothing to pay.</p></section>
+<section class="card" id="buy"><h2>Choose a plan</h2><div class="row"><label for="acct-id"><strong>Your account ID</strong> <span class="small">(existing users, for Buy demo)</span></label>
+<input type="text" id="acct-id" placeholder="UP-0000" maxlength="7" style="font:13px Arial;padding:6px 8px;border:1px solid #c6c6c6;width:140px;margin-left:8px">
+<span id="acct-msg" class="small" style="margin-left:8px"></span></div><div class="plans"><div class="plan"><h3>Starter</h3><div class="big">10 tokens</div>
+<p class="small">= 10 tenant requests · price: none (demo)</p><p>Try the flow and request a few tenants.</p>
+<p><button type="button" class="btn go" data-register-plan="starter" style="margin-left:0">Register for this plan</button></p>
+<p class="small">Already registered? Use Buy (demo) below after entering your account ID.</p>
+<a class="btn alt" data-plan="starter" data-tokens="10" data-name="Starter" href="mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20starter" aria-disabled="true">Buy (demo)</a></div><div class="plan"><h3>Team</h3><div class="big">25 tokens</div>
+<p class="small">= 25 tenant requests · price: none (demo)</p><p>A small group sharing one account.</p>
+<p><button type="button" class="btn go" data-register-plan="team" style="margin-left:0">Register for this plan</button></p>
+<p class="small">Already registered? Use Buy (demo) below after entering your account ID.</p>
+<a class="btn alt" data-plan="team" data-tokens="25" data-name="Team" href="mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20team" aria-disabled="true">Buy (demo)</a></div><div class="plan"><h3>Pro</h3><div class="big">100 tokens</div>
+<p class="small">= 100 tenant requests · price: none (demo)</p><p>Regular lab use.</p>
+<p><button type="button" class="btn go" data-register-plan="pro" style="margin-left:0">Register for this plan</button></p>
+<p class="small">Already registered? Use Buy (demo) below after entering your account ID.</p>
+<a class="btn alt" data-plan="pro" data-tokens="100" data-name="Pro" href="mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20pro" aria-disabled="true">Buy (demo)</a></div></div>
+<p class="small">Buy (demo) opens an email with the subject <code>TOKEN REQUEST &lt;plan&gt;</code> and your account ID in the body. Send it from your registered address. Aung then replies with a grant, which adds the tokens to your account.</p></section>
+<section class="card" id="register"><h2>Register for a plan</h2><div class="notice"><span class="test">Aung approves every registration.</span> He sets your privilege and your starting tokens himself. The plan you pick is a request only; it does not grant tokens automatically. Payment is demo only: there is nothing to pay, and no payment provider is connected.</div><p>New users: press <strong>Register for this plan</strong> to fill the form below, then Submit. That opens a <code>REGISTER</code> email to <code>calamaro+register@mail.grokbot.com</code> with the plan already filled in. The same form, without a plan choice, is on <a href="/register/">Register</a>.</p><p>Existing users: enter your account ID and press <strong>Buy (demo)</strong> to ask Aung for more tokens. That is also a demo email, not a payment.</p><div class="dlg" role="group" aria-label="Register">
+<div class="hd"><span>Register for a plan</span><span aria-hidden="true">×</span></div>
+<form id="reg-form" novalidate><div class="bd">
+<div class="row"><label for="f-name">Name<span class="req">required</span></label><div class="f"><input type="text" id="f-name" name="name" required maxlength="80" autocomplete="name"></div></div>
+<div class="row"><label for="f-email">Email<span class="req">required</span></label><div class="f"><input type="email" id="f-email" name="email" required maxlength="120" autocomplete="email"><div class="hint">You must send the registration email from this same address.</div></div></div>
+<div class="row"><label for="f-org">Organisation</label><div class="f"><input type="text" id="f-org" name="org" maxlength="120" autocomplete="organization"></div></div>
+<div class="row"><label for="f-reason">Reason<span class="req">required</span></label><div class="f"><textarea id="f-reason" name="reason" rows="3" required maxlength="300"></textarea><div class="hint">What will you use ACI tenants for? One or two lines.</div></div></div>
+<div class="row"><label for="f-plan">Plan<span class="req">required</span></label><div class="f"><select id="f-plan" name="plan" required><option value="">Choose a plan</option><option value="starter" data-name="Starter" data-tokens="10">Starter (10 tokens)</option><option value="team" data-name="Team" data-tokens="25">Team (25 tokens)</option><option value="pro" data-name="Pro" data-tokens="100">Pro (100 tokens)</option></select><div class="hint">This is a request only. Aung sets your privilege and starting tokens when he approves. There is nothing to pay (demo only).</div></div></div>
+<div class="row"><label>&nbsp;</label><div class="f"><label style="width:auto;text-align:left;padding:0"><input type="checkbox" required> I have read the <a href="/terms/">Terms &amp; Privacy</a> stub.</label></div></div>
+</div><div class="ft"><button class="btn alt" type="reset">Cancel</button><button class="btn go" type="submit">Submit</button></div></form></div>
+<div id="reg-out" hidden><div class="notice info">Your email app should open with the message filled in. If it did not, copy the text below into a new email to <code>calamaro+register@mail.grokbot.com</code> with the subject <code>REGISTER</code>, or use <a id="reg-mail" href="mailto:calamaro+register@mail.grokbot.com?subject=REGISTER">this link</a>.</div>
+<textarea id="reg-text" rows="9" readonly style="width:100%;font:12px Consolas,monospace"></textarea></div><noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, <code>reason:</code>, <code>plan:</code> (starter, team or pro).</div></noscript></section>
+<section class="card" id="table"><h2>Plan table</h2><div class="tblwrap"><table class="sortable"><thead><tr><th>Plan</th><th>Tokens</th><th>Tenant requests</th><th>Price</th><th>New users</th><th>Existing users</th></tr></thead><tbody><tr><td>Starter</td><td>10</td><td>10</td><td>none (demo)</td><td><button type="button" class="btn go" data-register-plan="starter" style="margin-left:0">Register for this plan</button></td><td>Email <code>TOKEN REQUEST starter</code>; Aung grants by hand</td></tr><tr><td>Team</td><td>25</td><td>25</td><td>none (demo)</td><td><button type="button" class="btn go" data-register-plan="team" style="margin-left:0">Register for this plan</button></td><td>Email <code>TOKEN REQUEST team</code>; Aung grants by hand</td></tr><tr><td>Pro</td><td>100</td><td>100</td><td>none (demo)</td><td><button type="button" class="btn go" data-register-plan="pro" style="margin-left:0">Register for this plan</button></td><td>Email <code>TOKEN REQUEST pro</code>; Aung grants by hand</td></tr></tbody></table></div></section>
+<section class="card" id="open"><h2>Open decisions</h2><ul><li>Real payments: not planned for now.</li><li>Token expiry: not decided.</li><li>Whether tokens are refunded when a request is denied: not decided (current design: the token is debited when the request is approved, not when it is opened).</li></ul></section>
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section>
+<section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>Plans &amp; tokens</strong> · Version: <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong></p>
+<p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/sort.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

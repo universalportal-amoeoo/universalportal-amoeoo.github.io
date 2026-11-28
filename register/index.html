@@ -16,7 +16,7 @@
 <main>
 <p class="kicker">Universal Portal</p>
 <h1>Register an account</h1>
-<p class="ver"><a href="/history/">v1 · 28 Nov 2026, 8:43 PM AEDT</a></p>
+<p class="ver"><a href="/history/">v2 · 28 Nov 2026, 10:15 PM AEDT</a></p>
 <p class="lede">Registration is an email to the portal inbox, prefilled from this form. There is no backend, so nothing you type here is sent anywhere until you press Send in your own mail app. You do not choose your own privilege or tokens: Aung assigns them when he approves.</p>
 <ol class="page-menu" aria-label="On this page"><li><a href="#form">Registration form</a></li><li><a href="#what-happens">What happens next</a></li><li><a href="#data">What you share</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
 <section class="card" id="form"><h2>Registration form</h2><div class="dlg" role="group" aria-label="Register">
@@ -26,13 +26,14 @@
 <div class="row"><label for="f-email">Email<span class="req">required</span></label><div class="f"><input type="email" id="f-email" name="email" required maxlength="120" autocomplete="email"><div class="hint">You must send the registration email from this same address.</div></div></div>
 <div class="row"><label for="f-org">Organisation</label><div class="f"><input type="text" id="f-org" name="org" maxlength="120" autocomplete="organization"></div></div>
 <div class="row"><label for="f-reason">Reason<span class="req">required</span></label><div class="f"><textarea id="f-reason" name="reason" rows="3" required maxlength="300"></textarea><div class="hint">What will you use ACI tenants for? One or two lines.</div></div></div>
+
 <div class="row"><label>&nbsp;</label><div class="f"><label style="width:auto;text-align:left;padding:0"><input type="checkbox" required> I have read the <a href="/terms/">Terms &amp; Privacy</a> stub.</label></div></div>
 </div><div class="ft"><button class="btn alt" type="reset">Cancel</button><button class="btn go" type="submit">Submit</button></div></form></div>
 <div id="reg-out" hidden><div class="notice info">Your email app should open with the message filled in. If it did not, copy the text below into a new email to <code>calamaro+register@mail.grokbot.com</code> with the subject <code>REGISTER</code>, or use <a id="reg-mail" href="mailto:calamaro+register@mail.grokbot.com?subject=REGISTER">this link</a>.</div>
-<textarea id="reg-text" rows="9" readonly style="width:100%;font:12px Consolas,monospace"></textarea></div><noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, <code>reason:</code>.</div></noscript></section>
+<textarea id="reg-text" rows="9" readonly style="width:100%;font:12px Consolas,monospace"></textarea></div><noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, <code>reason:</code>.</div></noscript><p class="small">To pick a plan at the same time, use the registration form on <a href="/plans/">Plans &amp; tokens</a>.</p></section>
 <section class="card" id="what-happens"><h2>What happens next</h2><ol>
 <li>The portal inbox receives your <code>REGISTER</code> email and creates a <strong>Pending</strong> record with an account ID such as <code>UP-0004</code>.</li>
-<li>Aung gets an approval email with <strong>Approve</strong> and <strong>Deny</strong> buttons. He chooses your <strong>privilege</strong> (<code>requester</code>, <code>approver</code> or <code>admin</code>) and your starting <strong>tokens</strong>, for example <code>APPROVE-USER UP-0004 privilege=requester tokens=10</code>. Only his decision counts.</li>
+<li>Aung gets an approval email with <strong>Approve</strong> and <strong>Deny</strong> buttons. He chooses your <strong>privilege</strong> (<code>requester</code>, <code>approver</code> or <code>admin</code>) and your starting <strong>tokens</strong>, for example <code>APPROVE-USER UP-0004 privilege=requester tokens=10</code>. Only his decision counts. The plan you asked for is a request only.</li>
 <li>You get an email with the outcome. If approved, your account is <strong>Active</strong> with the privilege and tokens he set.</li></ol>
 <p class="small">Typical timing is not collected: approval depends on when Aung reads the email.</p></section>
 <section class="card" id="data"><h2>What you share</h2><p>Your name, email address, organisation and reason, by email, and nothing else. Please never include passwords, card numbers or APIC credentials. See <a href="/terms/">Terms &amp; Privacy</a>.</p></section>
@@ -42,11 +43,11 @@
 </section>
 <section class="card" id="versions">
 <h2>Versions</h2>
-<p>This is <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+<p>This is <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
 </section>
 </main>
 <footer>
-<p class="meta">Page: <strong>Register</strong> · Version: <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong></p>
+<p class="meta">Page: <strong>Register</strong> · Version: <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong></p>
 <p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
 </footer>
 <script src="/config.js"></script>

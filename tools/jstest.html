@@ -13,6 +13,16 @@ window.onload=function(){setTimeout(function(){
   ok("no stripe link anywhere",h0.indexOf("stripe")<0&&d.documentElement.innerHTML.toLowerCase().indexOf("buy.stripe")<0);
   i.value="bad";i.dispatchEvent(new w.Event("input"));
   ok("buy disabled with bad account id",btn.getAttribute("aria-disabled")==="true");
+  var rbtn=d.querySelector("[data-register-plan=starter]");
+  rbtn.click();
+  ok("register-for-plan fills starter",d.getElementById("f-plan").value==="starter");
+  var fp=d.getElementById("reg-form");
+  fp.elements.name.value="Test Person";fp.elements.email.value="test@example.com";fp.elements.org.value="Example Org";fp.elements.reason.value="lab practice";
+  fp.dispatchEvent(new w.Event("input"));
+  var hp=d.getElementById("reg-mail").getAttribute("href")||"";
+  ok("plans register mailto",hp.indexOf("mailto:calamaro+register@mail.grokbot.com?subject=REGISTER&body=")===0);
+  var bp=decodeURIComponent(hp.split("&body=")[1]||"");
+  ok("plans register body has plan",bp.indexOf("plan: starter (Starter, 10 tokens)")>=0&&bp.indexOf("name: Test Person")>=0);
   var w2=document.getElementById("b").contentWindow,d2=w2.document,f=d2.getElementById("reg-form");
   f.elements.name.value="Test Person";f.elements.email.value="test@example.com";f.elements.org.value="Example Org";f.elements.reason.value="line1\nline2";
   f.dispatchEvent(new w2.Event("input"));

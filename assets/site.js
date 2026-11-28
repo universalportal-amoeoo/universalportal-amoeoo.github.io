@@ -11,17 +11,36 @@
   if(f){
     var out=q("#reg-out"),box=q("#reg-text"),go=q("#reg-mail");
     function build(){
-      var v=function(n){return (f.elements[n].value||"").replace(/\r?\n/g," ").trim()};
-      var body=["REGISTER","name: "+v("name"),"email: "+v("email"),"organisation: "+v("org"),"reason: "+v("reason"),"",
-        "(Send this from the same email address you are registering. Do not include passwords or card numbers.)"].join("\n");
-      return body;
+      var v=function(n){return (f.elements[n]&&f.elements[n].value||"").replace(/\r?\n/g," ").trim()};
+      var lines=["REGISTER","name: "+v("name"),"email: "+v("email"),"organisation: "+v("org"),"reason: "+v("reason")];
+      var planEl=f.elements.plan;
+      if(planEl){
+        var opt=planEl.options&&planEl.options[planEl.selectedIndex];
+        var key=v("plan"), name=opt&&opt.getAttribute("data-name")||"", tok=opt&&opt.getAttribute("data-tokens")||"";
+        lines.push("plan: "+(key?(key+" ("+name+", "+tok+" tokens)"):""));
+      }
+      lines.push("");
+      lines.push("(Send this from the same email address you are registering. Do not include passwords or card numbers. Payment is demo only; Aung sets privilege and tokens when he approves.)");
+      return lines.join("\n");
     }
-    function refresh(){var b=build();box.value=b;go.setAttribute("href",mailto(C.registerTo,"REGISTER",b))}
+    function refresh(){var b=build();if(box)box.value=b;if(go)go.setAttribute("href",mailto(C.registerTo,"REGISTER",b))}
     f.addEventListener("input",refresh);
+    f.addEventListener("change",refresh);
+    f.addEventListener("reset",function(){setTimeout(refresh,0)});
     f.addEventListener("submit",function(e){
       e.preventDefault();
       if(!f.checkValidity()){f.reportValidity();return}
-      refresh();out.hidden=false;window.location.href=go.getAttribute("href");
+      refresh();if(out)out.hidden=false;window.location.href=go.getAttribute("href");
+    });
+    qa("[data-register-plan]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var key=btn.getAttribute("data-register-plan");
+        if(f.elements.plan){f.elements.plan.value=key}
+        refresh();
+        var section=q("#register");
+        if(section&&section.scrollIntoView)section.scrollIntoView({behavior:"smooth",block:"start"});
+        if(f.elements.name)f.elements.name.focus();
+      });
     });
     refresh();
   }

@@ -134,23 +134,41 @@ def home() -> str:
     ])
 
 
-def register() -> str:
-    form = """<div class="dlg" role="group" aria-label="Register">
-<div class="hd"><span>Register an account</span><span aria-hidden="true">×</span></div>
+def reg_form(*, with_plan: bool = False, heading: str = "Register an account") -> str:
+    """APIC-style registration dialog. Same fields on /register/ and /plans/; plan select only on /plans/."""
+    plan_row = ""
+    if with_plan:
+        opts = '<option value="">Choose a plan</option>' + "".join(
+            f'<option value="{k}" data-name="{n}" data-tokens="{t}">{n} ({t} tokens)</option>'
+            for k, n, t, _ in PLANS)
+        plan_row = (
+            '<div class="row"><label for="f-plan">Plan<span class="req">required</span></label>'
+            f'<div class="f"><select id="f-plan" name="plan" required>{opts}</select>'
+            '<div class="hint">This is a request only. Aung sets your privilege and starting tokens when he approves. There is nothing to pay (demo only).</div></div></div>'
+        )
+    return f"""<div class="dlg" role="group" aria-label="Register">
+<div class="hd"><span>{heading}</span><span aria-hidden="true">×</span></div>
 <form id="reg-form" novalidate><div class="bd">
 <div class="row"><label for="f-name">Name<span class="req">required</span></label><div class="f"><input type="text" id="f-name" name="name" required maxlength="80" autocomplete="name"></div></div>
 <div class="row"><label for="f-email">Email<span class="req">required</span></label><div class="f"><input type="email" id="f-email" name="email" required maxlength="120" autocomplete="email"><div class="hint">You must send the registration email from this same address.</div></div></div>
 <div class="row"><label for="f-org">Organisation</label><div class="f"><input type="text" id="f-org" name="org" maxlength="120" autocomplete="organization"></div></div>
 <div class="row"><label for="f-reason">Reason<span class="req">required</span></label><div class="f"><textarea id="f-reason" name="reason" rows="3" required maxlength="300"></textarea><div class="hint">What will you use ACI tenants for? One or two lines.</div></div></div>
+{plan_row}
 <div class="row"><label>&nbsp;</label><div class="f"><label style="width:auto;text-align:left;padding:0"><input type="checkbox" required> I have read the <a href="/terms/">Terms &amp; Privacy</a> stub.</label></div></div>
 </div><div class="ft"><button class="btn alt" type="reset">Cancel</button><button class="btn go" type="submit">Submit</button></div></form></div>
 <div id="reg-out" hidden><div class="notice info">Your email app should open with the message filled in. If it did not, copy the text below into a new email to <code>calamaro+register@mail.grokbot.com</code> with the subject <code>REGISTER</code>, or use <a id="reg-mail" href="mailto:calamaro+register@mail.grokbot.com?subject=REGISTER">this link</a>.</div>
 <textarea id="reg-text" rows="9" readonly style="width:100%;font:12px Consolas,monospace"></textarea></div>"""
+
+
+def register() -> str:
+    noscript = ('<noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> '
+                'with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, <code>reason:</code>.</div></noscript>')
     return page("register", "", "Registration is an email to the portal inbox, prefilled from this form. There is no backend, so nothing you type here is sent anywhere until you press Send in your own mail app. You do not choose your own privilege or tokens: Aung assigns them when he approves.", [
-        ("form", "Registration form", form + '<noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, <code>reason:</code>.</div></noscript>'),
+        ("form", "Registration form", reg_form() + noscript +
+         '<p class="small">To pick a plan at the same time, use the registration form on <a href="/plans/">Plans &amp; tokens</a>.</p>'),
         ("what-happens", "What happens next", """<ol>
 <li>The portal inbox receives your <code>REGISTER</code> email and creates a <strong>Pending</strong> record with an account ID such as <code>UP-0004</code>.</li>
-<li>Aung gets an approval email with <strong>Approve</strong> and <strong>Deny</strong> buttons. He chooses your <strong>privilege</strong> (<code>requester</code>, <code>approver</code> or <code>admin</code>) and your starting <strong>tokens</strong>, for example <code>APPROVE-USER UP-0004 privilege=requester tokens=10</code>. Only his decision counts.</li>
+<li>Aung gets an approval email with <strong>Approve</strong> and <strong>Deny</strong> buttons. He chooses your <strong>privilege</strong> (<code>requester</code>, <code>approver</code> or <code>admin</code>) and your starting <strong>tokens</strong>, for example <code>APPROVE-USER UP-0004 privilege=requester tokens=10</code>. Only his decision counts. The plan you asked for is a request only.</li>
 <li>You get an email with the outcome. If approved, your account is <strong>Active</strong> with the privilege and tokens he set.</li></ol>
 <p class="small">Typical timing is not collected: approval depends on when Aung reads the email.</p>"""),
         ("data", "What you share", "<p>Your name, email address, organisation and reason, by email, and nothing else. Please never include passwords, card numbers or APIC credentials. See <a href=\"/terms/\">Terms &amp; Privacy</a>.</p>"),
@@ -165,15 +183,33 @@ PLANS = [("starter", "Starter", 10, "Try the flow and request a few tenants."),
 def plans() -> str:
     cards = "".join(f"""<div class="plan"><h3>{n}</h3><div class="big">{t} tokens</div>
 <p class="small">= {t} tenant requests · price: none (demo)</p><p>{d}</p>
-<a class="btn go" data-plan="{k}" data-tokens="{t}" data-name="{n}" href="mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20{k}" aria-disabled="true">Buy (demo)</a></div>""" for k, n, t, d in PLANS)
-    table = tbl(["Plan", "Tokens", "Tenant requests", "Price", "How you get them"],
-                [[n, str(t), str(t), "none (demo)", f"Email <code>TOKEN REQUEST {k}</code>; Aung grants by hand"] for k, n, t, _ in PLANS])
-    return page("plans", "", "Tokens are the quota for tenant requests: 1 token = 1 request. This is a demo: no payment provider is connected and no money changes hands. “Buy (demo)” opens an email asking Aung for the tokens.", [
-        ("test", "Demo only", TESTBOX + '<p>Never send a card number, password or any credential by email. There is nothing to pay.</p>'),
-        ("buy", "Choose a plan", f"""<div class="row"><label for="acct-id"><strong>Your account ID</strong></label>
+<p><button type="button" class="btn go" data-register-plan="{k}" style="margin-left:0">Register for this plan</button></p>
+<p class="small">Already registered? Use Buy (demo) below after entering your account ID.</p>
+<a class="btn alt" data-plan="{k}" data-tokens="{t}" data-name="{n}" href="mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20{k}" aria-disabled="true">Buy (demo)</a></div>""" for k, n, t, d in PLANS)
+    table = tbl(["Plan", "Tokens", "Tenant requests", "Price", "New users", "Existing users"],
+                [[n, str(t), str(t), "none (demo)",
+                  f'<button type="button" class="btn go" data-register-plan="{k}" style="margin-left:0">Register for this plan</button>',
+                  f"Email <code>TOKEN REQUEST {k}</code>; Aung grants by hand"] for k, n, t, _ in PLANS])
+    noscript = ('<noscript><div class="notice warn">JavaScript is off. Email <code>calamaro+register@mail.grokbot.com</code> '
+                'with subject <code>REGISTER</code> and lines <code>name:</code>, <code>email:</code>, <code>organisation:</code>, '
+                '<code>reason:</code>, <code>plan:</code> (starter, team or pro).</div></noscript>')
+    notice = (
+        '<div class="notice"><span class="test">Aung approves every registration.</span> '
+        'He sets your privilege and your starting tokens himself. The plan you pick is a request only; it does not grant tokens automatically. '
+        'Payment is demo only: there is nothing to pay, and no payment provider is connected.</div>'
+        '<p>New users: press <strong>Register for this plan</strong> to fill the form below, then Submit. That opens a <code>REGISTER</code> email to '
+        '<code>calamaro+register@mail.grokbot.com</code> with the plan already filled in. The same form, without a plan choice, is on '
+        '<a href="/register/">Register</a>.</p>'
+        '<p>Existing users: enter your account ID and press <strong>Buy (demo)</strong> to ask Aung for more tokens. That is also a demo email, not a payment.</p>'
+    )
+    return page("plans", "", "Tokens are the quota for tenant requests: 1 token = 1 request. New users can register for a plan on this page. This is a demo: no payment provider is connected and no money changes hands. Aung approves each registration and sets privilege and tokens by hand.", [
+        ("test", "Demo only", TESTBOX + notice + '<p>Never send a card number, password or any credential by email. There is nothing to pay.</p>'),
+        ("buy", "Choose a plan", f"""<div class="row"><label for="acct-id"><strong>Your account ID</strong> <span class="small">(existing users, for Buy demo)</span></label>
 <input type="text" id="acct-id" placeholder="UP-0000" maxlength="7" style="font:13px Arial;padding:6px 8px;border:1px solid #c6c6c6;width:140px;margin-left:8px">
 <span id="acct-msg" class="small" style="margin-left:8px"></span></div><div class="plans">{cards}</div>
-<p class="small">The button opens an email to the portal inbox with the subject <code>TOKEN REQUEST &lt;plan&gt;</code> and your account ID in the body. Send it from your registered address. Aung then replies with a grant, which adds the tokens to your account.</p>"""),
+<p class="small">Buy (demo) opens an email with the subject <code>TOKEN REQUEST &lt;plan&gt;</code> and your account ID in the body. Send it from your registered address. Aung then replies with a grant, which adds the tokens to your account.</p>"""),
+        ("register", "Register for a plan",
+         notice + reg_form(with_plan=True, heading="Register for a plan") + noscript),
         ("table", "Plan table", table),
         ("open", "Open decisions", "<ul><li>Real payments: not planned for now.</li><li>Token expiry: not decided.</li><li>Whether tokens are refunded when a request is denied: not decided (current design: the token is debited when the request is approved, not when it is opened).</li></ul>"),
     ])
@@ -248,7 +284,14 @@ def terms() -> str:
 
 
 def history_index() -> str:
-    t = tbl(["Version", "Date (Melbourne)", "Change", "Snapshot"], [[f"<strong>{VERSION}</strong> (current)", VERSION_DATE, "First build: Home, Register, Plans &amp; tokens (demo token requests by email), Account lookup, How it works, FAQ, Terms &amp; Privacy. Privilege and tokens are set by Aung at approval. No payment provider.", f'<a href="/history/{VERSION}/">history/{VERSION}/</a>']])
+    t = tbl(["Version", "Date (Melbourne)", "Change", "Snapshot"], [
+        [f"<strong>{VERSION}</strong> (current)", VERSION_DATE,
+         "Plans &amp; tokens: new-user registration form on this page, with a plan choice (Starter 10 / Team 25 / Pro 100 tokens, demo, no prices) prefilled in the REGISTER email. Each plan has a Register for this plan button. Aung still approves each registration and sets privilege and tokens by hand. /register/ is unchanged and linked from this page.",
+         f'<a href="/history/{VERSION}/">history/{VERSION}/</a>'],
+        ["v1", "28 Nov 2026, 8:43 PM AEDT",
+         "First build: Home, Register, Plans &amp; tokens (demo token requests by email), Account lookup, How it works, FAQ, Terms &amp; Privacy. Privilege and tokens are set by Aung at approval. No payment provider.",
+         '<a href="/history/v1/">history/v1/</a>'],
+    ])
     return (head("History", "Version history") + topbar("") + f"""
 <main><p class="kicker">{SITE_NAME}</p><h1>History</h1>
 <p class="ver">{VERSION_LABEL}</p>
@@ -264,9 +307,12 @@ def main() -> None:
         (d / "index.html").write_text(content, encoding="utf-8")
     (ROOT / "history").mkdir(exist_ok=True)
     (ROOT / "history" / "index.html").write_text(history_index(), encoding="utf-8")
+    # Keep earlier snapshots (e.g. history/v1/) untouched; write only this version.
     snap = ROOT / "history" / VERSION
     snap.mkdir(parents=True, exist_ok=True)
     (snap / "index.html").write_text(out[""], encoding="utf-8")
+    (snap / "plans").mkdir(exist_ok=True)
+    (snap / "plans" / "index.html").write_text(out["plans"], encoding="utf-8")
     nf = head("Not found", "Page not found", True) + topbar("") + '<main><h1>Page not found</h1><p>Try the <a href="/">home page</a>.</p></main>' + foot("Not found")
     (ROOT / "404.html").write_text(nf, encoding="utf-8")
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
