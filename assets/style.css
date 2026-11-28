@@ -67,3 +67,16 @@ footer{max-width:1100px;margin:0 auto;padding:6px 20px 30px;font-size:12px;color
 footer .meta{margin:4px 0}
 .small{font-size:12px;color:var(--muted)}
 @media (max-width:640px){ol.page-menu{columns:1}.dlg .row label{width:100%;text-align:left;padding-bottom:3px}ol.site-menu{margin-left:0}}
+
+/* Login gate: hides page content until sign-in. Not real security. */
+#site-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#e8e8e8}
+#site-gate .gate-card{background:#fff;border:1px solid #c6c6c6;max-width:420px;width:100%;box-shadow:0 1px 0 #d2d2d2}
+#site-gate .hd{background:#e2e2e2;border-bottom:1px solid #d2d2d2;padding:10px 16px;font-size:20px;color:#3f3f3f}
+#site-gate .bd{padding:16px 18px 18px}
+#site-gate .bd p{margin:0 0 12px;color:#3f3f3f}
+#site-gate label{display:block;margin:0 0 12px;color:#5a5a5a;font-size:13px}
+#site-gate input{display:block;width:100%;margin-top:4px;font:13px Arial,Helvetica,sans-serif;padding:6px 8px;border:1px solid #c6c6c6;background:#fff;color:#3f3f3f;box-sizing:border-box}
+#site-gate input:focus{outline:2px solid #2aa3b0;outline-offset:-1px}
+#site-gate #gate-err{color:#9b2c40;font-size:13px;margin:0 0 12px}
+#site-gate .ft{text-align:right}
+html.unlocked #site-gate{display:none !important}

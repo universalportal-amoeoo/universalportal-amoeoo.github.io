@@ -7,16 +7,33 @@
 <meta name="description" content="Universal Portal is the front door for the AOAPIC lab automation: register, check your account status, privilege and token quota, ask for more tokens,">
 
 <link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{if(sessionStorage.getItem('up-gate')==='1')document.documentElement.classList.add('unlocked')}catch(e){}document.documentElement.classList.add('gate-on');})();</script>
+<style>html.gate-on:not(.unlocked) body>*:not(#site-gate){display:none!important}html.gate-on:not(.unlocked) body{margin:0;background:#e8e8e8}html.unlocked #site-gate{display:none!important}</style>
 </head>
-<body><header class="topbar"><div class="in">
+<body>
+<div id="site-gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+<div class="gate-card">
+<div class="hd" id="gate-title">Sign in</div>
+<div class="bd">
+<p class="small">The login screen only hides pages in the browser; it is not real security.</p>
+<form id="gate-form">
+<label>Username <input type="text" name="user" autocomplete="username" required maxlength="80"></label>
+<label>Password <input type="password" name="pass" autocomplete="current-password" required maxlength="200"></label>
+<p id="gate-err" hidden>That username or password is not right.</p>
+<div class="ft"><button type="submit" class="btn go" style="margin-left:0">Sign in</button></div>
+</form>
+</div>
+</div>
+</div>
+<header class="topbar"><div class="in">
 <a class="brand" href="/">Universal Portal</a><span class="testflag">DEMO</span>
-<nav aria-label="Site"><ol class="site-menu"><li><a href="/" aria-current="page">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/">Plans &amp; tokens</a></li><li><a href="/account/">Account lookup</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li><li><a href="/monitoring/">Monitoring provision</a></li></ol></nav>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/" aria-current="page">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/">Plans &amp; tokens</a></li><li><a href="/account/">Account lookup</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li><li><a href="/monitoring/">Monitoring provision</a></li><li><a href="#gate-logout" id="gate-logout">Log out</a></li></ol></nav>
 </div></header>
 <div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
 <main>
 <p class="kicker">Universal Portal</p>
 <h1>Universal Portal</h1>
-<p class="ver"><a href="/history/">v2 · 28 Nov 2026, 10:15 PM AEDT</a></p>
+<p class="ver"><a href="/history/">v3 · 28 Nov 2026, 10:21 PM AEDT</a></p>
 <p class="lede">Universal Portal is the front door for the AOAPIC lab automation: register, check your account status, privilege and token quota, ask for more tokens, then request a new ACI tenant by email. It is a static site, so everything that needs a record happens by email and is approved by a person.</p>
 <ol class="page-menu" aria-label="On this page"><li><a href="#about">What the portal is</a></li><li><a href="#features">What you can do</a></li><li><a href="#start">Start here</a></li><li><a href="#not-collected">Not collected</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
 <section class="card" id="about"><h2>What the portal is</h2><p>Universal Portal gives people a single place to get an <strong>account</strong>, a <strong>token quota</strong> and a way to <strong>ask for tokens</strong>. The tokens are spent by the AOAPIC <em>New Tenant</em> email flow: each tenant request costs 1 token. Only an account that is <strong>Active</strong>, has the <strong>requester</strong> privilege (or higher) and has at least 1 token left can open a request.</p>
@@ -37,14 +54,15 @@
 </section>
 <section class="card" id="versions">
 <h2>Versions</h2>
-<p>This is <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+<p>This is <strong>v3 · 28 Nov 2026, 10:21 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
 </section>
 </main>
 <footer>
-<p class="meta">Page: <strong>Home</strong> · Version: <strong>v2 · 28 Nov 2026, 10:15 PM AEDT</strong></p>
+<p class="meta">Page: <strong>Home</strong> · Version: <strong>v3 · 28 Nov 2026, 10:21 PM AEDT</strong></p>
 <p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
 </footer>
 <script src="/config.js"></script>
+<script src="/assets/gate.js"></script>
 <script src="/assets/sort.js"></script>
 <script src="/assets/site.js"></script>
 </body>

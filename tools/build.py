@@ -19,6 +19,26 @@ def href(slug: str) -> str:
     return "/" if not slug else f"/{slug}/"
 
 
+GATE_HEAD = """<script>(function(){try{if(sessionStorage.getItem('up-gate')==='1')document.documentElement.classList.add('unlocked')}catch(e){}document.documentElement.classList.add('gate-on');})();</script>
+<style>html.gate-on:not(.unlocked) body>*:not(#site-gate){display:none!important}html.gate-on:not(.unlocked) body{margin:0;background:#e8e8e8}html.unlocked #site-gate{display:none!important}</style>
+"""
+GATE_HTML = """<div id="site-gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+<div class="gate-card">
+<div class="hd" id="gate-title">Sign in</div>
+<div class="bd">
+<p class="small">The login screen only hides pages in the browser; it is not real security.</p>
+<form id="gate-form">
+<label>Username <input type="text" name="user" autocomplete="username" required maxlength="80"></label>
+<label>Password <input type="password" name="pass" autocomplete="current-password" required maxlength="200"></label>
+<p id="gate-err" hidden>That username or password is not right.</p>
+<div class="ft"><button type="submit" class="btn go" style="margin-left:0">Sign in</button></div>
+</form>
+</div>
+</div>
+</div>
+"""
+
+
 def head(title: str, desc: str, noindex: bool = False) -> str:
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f"""<!DOCTYPE html>
@@ -30,14 +50,16 @@ def head(title: str, desc: str, noindex: bool = False) -> str:
 <meta name="description" content="{E(desc)}">
 {robots}
 <link rel="stylesheet" href="/assets/style.css">
-</head>
-<body>"""
+{GATE_HEAD}</head>
+<body>
+{GATE_HTML}"""
 
 
 def topbar(cur: str) -> str:
     items = "".join(
         f'<li><a href="{href(s)}"{" aria-current=\"page\"" if s == cur else ""}>{E(t)}</a></li>' for s, t, _ in PAGES)
     items += '<li><a href="/monitoring/">Monitoring provision</a></li>'
+    items += '<li><a href="#gate-logout" id="gate-logout">Log out</a></li>'
     return f"""<header class="topbar"><div class="in">
 <a class="brand" href="/">{SITE_NAME}</a><span class="testflag">DEMO</span>
 <nav aria-label="Site"><ol class="site-menu">{items}</ol></nav>
@@ -51,6 +73,7 @@ def foot(page_title: str, extra: str = "") -> str:
 <p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
 {extra}</footer>
 <script src="/config.js"></script>
+<script src="/assets/gate.js"></script>
 <script src="/assets/sort.js"></script>
 <script src="/assets/site.js"></script>
 </body>
@@ -264,6 +287,7 @@ def how() -> str:
 
 def faq() -> str:
     qa = [("Why email instead of a login?", "GitHub Pages is static and cannot keep accounts or passwords safely. Email lets a person approve every step and keeps secrets off the site."),
+          ("Is the login screen real security?", "The login screen only hides pages in the browser; it is not real security."),
           ("Where is my account data kept?", "In the operator’s registry file on the automation box, not on this site. Only the operator can read it."),
           ("What does 1 token buy?", "One tenant request through the New Tenant email flow."),
           ("What are privileges?", "Aung assigns one of none, requester, approver or admin when he approves your registration. You need requester or higher to open a tenant request. Approver and admin are reserved for later; today only Aung’s own address can approve a tenant."),
@@ -286,8 +310,11 @@ def terms() -> str:
 def history_index() -> str:
     t = tbl(["Version", "Date (Melbourne)", "Change", "Snapshot"], [
         [f"<strong>{VERSION}</strong> (current)", VERSION_DATE,
-         "Plans &amp; tokens: new-user registration form on this page, with a plan choice (Starter 10 / Team 25 / Pro 100 tokens, demo, no prices) prefilled in the REGISTER email. Each plan has a Register for this plan button. Aung still approves each registration and sets privilege and tokens by hand. /register/ is unchanged and linked from this page.",
+         "Client-side login gate on every page (including history snapshots and 404). Username and password are checked in the browser only; a Log out link is in the menu. The login screen only hides pages in the browser; it is not real security.",
          f'<a href="/history/{VERSION}/">history/{VERSION}/</a>'],
+        ["v2", "28 Nov 2026, 10:15 PM AEDT",
+         "Plans &amp; tokens: new-user registration form on this page, with a plan choice (Starter 10 / Team 25 / Pro 100 tokens, demo, no prices) prefilled in the REGISTER email. Each plan has a Register for this plan button. Aung still approves each registration and sets privilege and tokens by hand. /register/ is unchanged and linked from this page.",
+         '<a href="/history/v2/">history/v2/</a>'],
         ["v1", "28 Nov 2026, 8:43 PM AEDT",
          "First build: Home, Register, Plans &amp; tokens (demo token requests by email), Account lookup, How it works, FAQ, Terms &amp; Privacy. Privilege and tokens are set by Aung at approval. No payment provider.",
          '<a href="/history/v1/">history/v1/</a>'],
