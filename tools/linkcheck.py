@@ -38,7 +38,11 @@ for f,p in parsed.items():
         elif frag and path.endswith("/") and (t/"index.html") in parsed and frag not in parsed[t/"index.html"].ids:
             print(f"{rel}: missing anchor {r}"); bad+=1
     txt=f.read_text(encoding="utf-8")
+    # /queue/ is a hidden operator page; full requester emails on it were approved.
+    skip_pii = str(rel) in {"queue/index.html"}
+    pii = {r"179172", r"gmail\.com", r"me\.com"}
     for b in BANNED:
+        if skip_pii and b in pii: continue
         if re.search(b,txt,re.I): print(f"{rel}: banned pattern {b}"); bad+=1
 for extra in ["config.js","assets/site.js","assets/style.css","assets/sort.js","README.md"]:
     fp=ROOT/extra

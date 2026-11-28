@@ -310,8 +310,11 @@ def terms() -> str:
 def history_index() -> str:
     t = tbl(["Version", "Date (Melbourne)", "Change", "Snapshot"], [
         [f"<strong>{VERSION}</strong> (current)", VERSION_DATE,
-         "Client-side login gate on every page (including history snapshots and 404). Username and password are checked in the browser only; a Log out link is in the menu. The login screen only hides pages in the browser; it is not real security.",
+         "Hidden Request queue page at /queue/ (noindex, not in the site menu, not in a sitemap). One row per tenant request, with the requester’s full email, privilege and tokens left from the registry (or “not collected”), status, created and updated times in AEDT, and Approve / Reject mailto buttons to the +newtenant inbox. The page is rebuilt by gen_queue.py from on-disk request state.",
          f'<a href="/history/{VERSION}/">history/{VERSION}/</a>'],
+        ["v3", "28 Nov 2026, 10:21 PM AEDT",
+         "Client-side login gate on every page (including history snapshots and 404). Username and password are checked in the browser only; a Log out link is in the menu. The login screen only hides pages in the browser; it is not real security.",
+         '<a href="/history/v3/">history/v3/</a>'],
         ["v2", "28 Nov 2026, 10:15 PM AEDT",
          "Plans &amp; tokens: new-user registration form on this page, with a plan choice (Starter 10 / Team 25 / Pro 100 tokens, demo, no prices) prefilled in the REGISTER email. Each plan has a Register for this plan button. Aung still approves each registration and sets privilege and tokens by hand. /register/ is unchanged and linked from this page.",
          '<a href="/history/v2/">history/v2/</a>'],
@@ -342,7 +345,7 @@ def main() -> None:
     (snap / "plans" / "index.html").write_text(out["plans"], encoding="utf-8")
     nf = head("Not found", "Page not found", True) + topbar("") + '<main><h1>Page not found</h1><p>Try the <a href="/">home page</a>.</p></main>' + foot("Not found")
     (ROOT / "404.html").write_text(nf, encoding="utf-8")
-    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /queue/\nAllow: /\n", encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     print("built", len(out) + 3, "pages")
 

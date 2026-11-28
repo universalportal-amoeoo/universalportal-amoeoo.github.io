@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request queue · Universal Portal</title>
+<meta name="description" content="Operator request queue for New Tenant emails. Each row is one on-disk request, with the requester email, privilege, tokens left, status, and Approve or Reject mailto buttons.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(){try{if(sessionStorage.getItem('up-gate')==='1')document.documentElement.classList.add('unlocked')}catch(e){}document.documentElement.classList.add('gate-on');})();</script>
+<style>html.gate-on:not(.unlocked) body>*:not(#site-gate){display:none!important}html.gate-on:not(.unlocked) body{margin:0;background:#e8e8e8}html.unlocked #site-gate{display:none!important}</style>
+</head>
+<body>
+<div id="site-gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+<div class="gate-card">
+<div class="hd" id="gate-title">Sign in</div>
+<div class="bd">
+<p class="small">The login screen only hides pages in the browser; it is not real security.</p>
+<form id="gate-form">
+<label>Username <input type="text" name="user" autocomplete="username" required maxlength="80"></label>
+<label>Password <input type="password" name="pass" autocomplete="current-password" required maxlength="200"></label>
+<p id="gate-err" hidden>That username or password is not right.</p>
+<div class="ft"><button type="submit" class="btn go" style="margin-left:0">Sign in</button></div>
+</form>
+</div>
+</div>
+</div>
+<header class="topbar"><div class="in">
+<a class="brand" href="/">Universal Portal</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/">Plans &amp; tokens</a></li><li><a href="/account/">Account lookup</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li><li><a href="/monitoring/">Monitoring provision</a></li><li><a href="#gate-logout" id="gate-logout">Log out</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Universal Portal</p>
+<h1>Request queue</h1>
+<p class="ver"><a href="/history/">v4 · 28 Nov 2026, 10:28 PM AEDT</a></p>
+<p class="lede">Operator request queue for New Tenant emails. Each row is one on-disk request, with the requester email, privilege, tokens left, status, and Approve or Reject mailto buttons.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#queue">Requests</a></li><li><a href="#notes">About this page</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+<section class="card" id="queue"><h2>Requests</h2><div class="notice warn"><p>Requester emails are shown in full, as the operator chose. Anyone who gets past the login screen or reads this page’s source can see those addresses. The login screen only hides pages in the browser; it is not real security.</p><p>Approve and Reject open a prefilled email to <code>calamaro+newtenant@mail.grokbot.com</code> with the subject and body <code>APPROVE &lt;id&gt;</code> or <code>REJECT &lt;id&gt;</code>. They do not change status on this static page.</p></div><p>This table has <strong>2</strong> requests from the on-disk request folders. It is rebuilt by <code>gen_queue.py</code> and is not updated until that script is run again.</p><div class="tblwrap"><table class="sortable"><thead><tr><th>Request id</th><th>Requester email</th><th>Privilege</th><th>Tokens left</th><th>Status</th><th>Created (AEDT)</th><th>Updated (AEDT)</th><th>Approve</th><th>Reject</th></tr></thead><tbody><tr><td>NT-20261128-2157</td><td>i179172@me.com</td><td>not collected</td><td>not collected</td><td>intake_sent</td><td>Sat 28 Nov 2026, 9:57 PM AEDT</td><td>Sat 28 Nov 2026, 9:57 PM AEDT</td><td><a class="btn go" href="mailto:calamaro+newtenant@mail.grokbot.com?subject=APPROVE%20NT-20261128-2157&amp;body=APPROVE%20NT-20261128-2157">Approve</a></td><td><a class="btn alt" href="mailto:calamaro+newtenant@mail.grokbot.com?subject=REJECT%20NT-20261128-2157&amp;body=REJECT%20NT-20261128-2157">Reject</a></td></tr><tr><td>NT-20261128-2003</td><td>i179172@me.com</td><td>not collected</td><td>not collected</td><td>intake_delivered</td><td>Sat 28 Nov 2026, 8:03 PM AEDT</td><td>Sat 28 Nov 2026, 9:17 PM AEDT</td><td><a class="btn go" href="mailto:calamaro+newtenant@mail.grokbot.com?subject=APPROVE%20NT-20261128-2003&amp;body=APPROVE%20NT-20261128-2003">Approve</a></td><td><a class="btn alt" href="mailto:calamaro+newtenant@mail.grokbot.com?subject=REJECT%20NT-20261128-2003&amp;body=REJECT%20NT-20261128-2003">Reject</a></td></tr></tbody></table></div></section>
+<section class="card" id="notes"><h2>About this page</h2><ul><li>This page is hidden: it is not in the site menu, it has a noindex tag, and it is left out of any sitemap.</li><li>Privilege and tokens left come from the operator registry. If the requester is not in that registry, the cell is “not collected”.</li><li>Times are copied from the request files (already in AEDT). Missing fields are “not collected”.</li></ul></section>
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section>
+<section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v4 · 28 Nov 2026, 10:28 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>Request queue</strong> · Version: <strong>v4 · 28 Nov 2026, 10:28 PM AEDT</strong></p>
+<p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/gate.js"></script>
+<script src="/assets/sort.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
