@@ -23,6 +23,8 @@ for f,p in parsed.items():
         n+=1
         if r.startswith(("mailto:","http://","https://","//")): continue
         path,_,frag=r.partition("#")
+        if path in ("/monitoring","/monitoring/"):
+            continue  # sibling project Pages site (separate repo)
         if r.startswith("#"):
             if frag not in p.ids: print(f"{rel}: missing anchor {r}"); bad+=1
             continue

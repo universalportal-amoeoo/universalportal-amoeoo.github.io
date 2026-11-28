@@ -15,6 +15,7 @@ account/              Account lookup (statement is emailed; sample table is dumm
 how-it-works/ faq/ terms/ history/ (history/v1/ snapshot)
 config.js             public config: mailboxes, Giscus ids, GoatCounter code (all optional, no secrets)
 assets/               style.css, sort.js (table sorting), site.js
+The numbered menu also links to the sibling Monitoring provision site at `/monitoring/` (separate repo, not in this tree).
 tools/                build.py (generates the HTML), linkcheck.py, shots.py, jstest.html (headless JS self-test)
 data/visitors.json    empty visitor data ("not collected")
 ```

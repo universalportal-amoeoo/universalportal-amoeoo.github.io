@@ -37,6 +37,7 @@ def head(title: str, desc: str, noindex: bool = False) -> str:
 def topbar(cur: str) -> str:
     items = "".join(
         f'<li><a href="{href(s)}"{" aria-current=\"page\"" if s == cur else ""}>{E(t)}</a></li>' for s, t, _ in PAGES)
+    items += '<li><a href="/monitoring/">Monitoring provision</a></li>'
     return f"""<header class="topbar"><div class="in">
 <a class="brand" href="/">{SITE_NAME}</a><span class="testflag">DEMO</span>
 <nav aria-label="Site"><ol class="site-menu">{items}</ol></nav>
