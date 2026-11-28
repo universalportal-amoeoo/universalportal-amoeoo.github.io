@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · Universal Portal</title>
+<meta name="description" content="From registration to an approved tenant request: two approvals, both by Aung, both by email.">
+
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><header class="topbar"><div class="in">
+<a class="brand" href="/">Universal Portal</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/">Plans &amp; tokens</a></li><li><a href="/account/">Account lookup</a></li><li><a href="/how-it-works/" aria-current="page">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Universal Portal</p>
+<h1>How it works</h1>
+<p class="ver"><a href="/history/">v1 · 28 Nov 2026, 8:43 PM AEDT</a></p>
+<p class="lede">From registration to an approved tenant request: two approvals, both by Aung, both by email.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#flow">Flow diagram</a></li><li><a href="#steps">Step by step</a></li><li><a href="#rules">Rules the flow enforces</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+<section class="card" id="flow"><h2>Flow diagram</h2><figure><svg viewBox="0 0 960 250" role="img" aria-label="Eight step flow from registration to approval" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="14"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4a4a4a"/></marker></defs><rect x="20" y="25" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="115" y="62" text-anchor="middle" fill="#3f3f3f">1 Register</text><line x1="210" y1="56" x2="253" y2="56" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="255" y="25" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="350" y="62" text-anchor="middle" fill="#3f3f3f">2 Aung approves</text><line x1="445" y1="56" x2="488" y2="56" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="490" y="25" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="585" y="62" text-anchor="middle" fill="#3f3f3f">3 Privilege + tokens</text><line x1="680" y1="56" x2="723" y2="56" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="725" y="25" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="820" y="62" text-anchor="middle" fill="#3f3f3f">4 Ask for more (demo)</text><rect x="20" y="140" width="190" height="62" fill="#e9f6f8" stroke="#9a9a9a"/><text x="115" y="177" text-anchor="middle" fill="#3f3f3f">5 Email “New Tenant”</text><line x1="210" y1="171" x2="253" y2="171" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="255" y="140" width="190" height="62" fill="#e9f6f8" stroke="#9a9a9a"/><text x="350" y="177" text-anchor="middle" fill="#3f3f3f">6 ACI-style intake</text><line x1="445" y1="171" x2="488" y2="171" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="490" y="140" width="190" height="62" fill="#e9f6f8" stroke="#9a9a9a"/><text x="585" y="177" text-anchor="middle" fill="#3f3f3f">7 Aung approves</text><line x1="680" y1="171" x2="723" y2="171" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><rect x="725" y="140" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="820" y="177" text-anchor="middle" fill="#3f3f3f">8 Next steps (no apply)</text><polyline points="820,87 820,106 115,106 115,138" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/><text x="20" y="235" fill="#6b6b6b" font-size="12">Teal boxes = the AOAPIC New Tenant email flow. Steps 2 and 7 are decisions only Aung can make.</text></svg><figcaption>Original schematic.</figcaption></figure></section>
+<section class="card" id="steps"><h2>Step by step</h2><div class="tblwrap"><table class="sortable"><thead><tr><th>#</th><th>Step</th><th>Who</th><th>Channel</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td>Register</td><td>You</td><td>Prefilled email to <code>calamaro+register@mail.grokbot.com</code>, subject <code>REGISTER</code></td><td>Pending record, account ID assigned</td></tr><tr><td>2</td><td>Approve registration</td><td>Aung</td><td>Email buttons: <code>APPROVE-USER &lt;id&gt; privilege=… tokens=…</code> or <code>DENY-USER &lt;id&gt;</code></td><td>Account Active with the privilege and tokens Aung set, or denied</td></tr><tr><td>3</td><td>Account is ready</td><td>Portal</td><td>Email to you</td><td>You see your privilege and token count</td></tr><tr><td>4</td><td>Ask for more tokens (demo)</td><td>You</td><td>“Buy (demo)” opens an email, subject <code>TOKEN REQUEST &lt;plan&gt;</code>. No payment.</td><td>Aung gets a grant email: <code>GRANT-TOKENS &lt;id&gt; tokens=…</code> or <code>DENY-TOKENS &lt;id&gt;</code></td></tr><tr><td>5</td><td>Request a tenant</td><td>You</td><td>Email <code>calamaro@mail.grokbot.com</code>, subject <code>New Tenant</code></td><td>Registry check: Active, privilege requester or higher, at least 1 token</td></tr><tr><td>6</td><td>Fill the intake</td><td>You</td><td>ACI-style intake email, reply with requirements</td><td>Requirements validated, dry run (read-only)</td></tr><tr><td>7</td><td>Approve the tenant</td><td>Aung</td><td>Email buttons: APPROVE / DENY</td><td>Decision recorded</td></tr><tr><td>8</td><td>After approval</td><td>Operator</td><td>Not part of this portal</td><td>Apply step is not switched on; nothing is written to the APIC</td></tr></tbody></table></div></section>
+<section class="card" id="rules"><h2>Rules the flow enforces</h2><ul><li>Only an account that is <strong>Active</strong>, has the <strong>requester</strong> privilege or higher (requester, approver, admin) and has at least 1 token can open a request; everyone else gets a decline email and Aung is flagged.</li><li>Aung sets privilege and tokens by hand, at registration and whenever he grants more. Nobody can set their own.</li><li>Only Aung’s approval counts; the same words from anyone else are ignored and flagged.</li><li>Nothing is applied to the APIC. AOAPIC is a shared sandbox that may be wiped.</li></ul></section>
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section>
+<section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>How it works</strong> · Version: <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong></p>
+<p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/sort.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

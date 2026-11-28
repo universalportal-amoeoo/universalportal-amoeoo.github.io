@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset="utf-8"><title>running</title>
+<!-- Headless self-test for assets/site.js. Serve the repo root locally and open /tools/jstest.html; the result is in document.title. -->
+<iframe id="a" src="/plans/" width="900" height="600"></iframe><iframe id="b" src="/register/" width="900" height="600"></iframe>
+<script>
+var res=[];function ok(n,c){res.push((c?"PASS ":"FAIL ")+n)}
+window.onload=function(){setTimeout(function(){
+  var w=document.getElementById("a").contentWindow,d=w.document;
+  var btn=d.querySelector('a[data-plan=starter]');
+  ok("buy disabled until account id",btn.getAttribute("aria-disabled")==="true"&&!btn.hasAttribute("href"));
+  var i=d.getElementById("acct-id");i.value="up-0001";i.dispatchEvent(new w.Event("input"));
+  var h0=btn.getAttribute("href")||"";
+  ok("buy opens TOKEN REQUEST mailto",h0.indexOf("mailto:calamaro+register@mail.grokbot.com?subject=TOKEN%20REQUEST%20starter&body=")===0&&decodeURIComponent(h0).indexOf("account: UP-0001")>0);
+  ok("no stripe link anywhere",h0.indexOf("stripe")<0&&d.documentElement.innerHTML.toLowerCase().indexOf("buy.stripe")<0);
+  i.value="bad";i.dispatchEvent(new w.Event("input"));
+  ok("buy disabled with bad account id",btn.getAttribute("aria-disabled")==="true");
+  var w2=document.getElementById("b").contentWindow,d2=w2.document,f=d2.getElementById("reg-form");
+  f.elements.name.value="Test Person";f.elements.email.value="test@example.com";f.elements.org.value="Example Org";f.elements.reason.value="line1\nline2";
+  f.dispatchEvent(new w2.Event("input"));
+  var h=d2.getElementById("reg-mail").getAttribute("href");
+  ok("register mailto target+subject",h.indexOf("mailto:calamaro+register@mail.grokbot.com?subject=REGISTER&body=")===0);
+  var body=decodeURIComponent(h.split("&body=")[1]);
+  ok("register body fields",/^REGISTER\nname: Test Person\nemail: test@example.com\norganisation: Example Org\nreason: line1 line2/.test(body));
+  var t=d.querySelector("table.sortable");var th=t.querySelectorAll("thead th")[1];th.click();
+  ok("sort.js adds indicator",!!th.querySelector(".sort-ind")&&th.querySelector(".sort-ind").textContent!=="");
+  document.title=res.join(" | ");
+},1500)}
+</script>

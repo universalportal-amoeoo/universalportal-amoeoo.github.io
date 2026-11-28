@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account lookup · Universal Portal</title>
+<meta name="description" content="There is no public account data on this site. Your status, privilege and token balance are emailed to your registered address when you ask.">
+
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><header class="topbar"><div class="in">
+<a class="brand" href="/">Universal Portal</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/">Home</a></li><li><a href="/register/">Register</a></li><li><a href="/plans/">Plans &amp; tokens</a></li><li><a href="/account/" aria-current="page">Account lookup</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms &amp; Privacy</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Universal Portal</p>
+<h1>Account lookup</h1>
+<p class="ver"><a href="/history/">v1 · 28 Nov 2026, 8:43 PM AEDT</a></p>
+<p class="lede">There is no public account data on this site. Your status, privilege and token balance are emailed to your registered address when you ask.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#how">Get your account statement</a></li><li><a href="#statuses">Statuses</a></li><li><a href="#sample">Example statement data</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+<section class="card" id="how"><h2>Get your account statement</h2><p>Send an email from your <em>registered</em> address with the subject <code>ACCOUNT STATUS</code>. The statement is emailed back to that same address only, so nobody else can read it.</p>
+<p><a class="btn go" id="acct-mail" href="mailto:calamaro+register@mail.grokbot.com?subject=ACCOUNT%20STATUS" style="margin-left:0">Email me my account statement</a></p></section>
+<section class="card" id="statuses"><h2>Statuses</h2><ul><li><span class="st-pend">Pending</span>: registered, waiting for Aung’s approval. Cannot open tenant requests.</li><li><span class="st-active">Active</span>: approved. Can open requests if the privilege is requester or higher and tokens remain.</li><li><span class="st-susp">Suspended</span>: blocked by the operator. Requests are declined.</li></ul>
+<h3>Privileges</h3><div class="tblwrap"><table class="sortable"><thead><tr><th>Privilege</th><th>Can open tenant requests</th><th>Meaning</th></tr></thead><tbody><tr><td>none</td><td>No</td><td>Registered but not given any rights (last row of the example below)</td></tr><tr><td>requester</td><td>Yes, with tokens</td><td>Normal user</td></tr><tr><td>approver</td><td>Yes, with tokens</td><td>Reserved for future delegated approval; today only Aung’s own address can approve a tenant</td></tr><tr><td>admin</td><td>Yes, with tokens</td><td>Reserved for operators</td></tr></tbody></table></div></section>
+<section class="card" id="sample"><h2>Example statement data</h2><div class="notice info">Dummy data: example.com addresses only. These are not real people or balances.</div><div class="tblwrap"><table class="sortable"><thead><tr><th>Account</th><th>Email (example)</th><th>Status</th><th>Privilege</th><th>Tokens granted</th><th>Used</th><th>Remaining</th></tr></thead><tbody><tr><td>UP-0001</td><td>jane@example.com</td><td><span class="st-active">Active</span></td><td>requester</td><td>10</td><td>3</td><td>7</td></tr><tr><td>UP-0002</td><td>inactive@example.com</td><td><span class="st-susp">Suspended</span></td><td>requester</td><td>10</td><td>1</td><td>9</td></tr><tr><td>UP-0003</td><td>quota@example.com</td><td><span class="st-active">Active</span></td><td>requester</td><td>5</td><td>5</td><td>0</td></tr><tr><td>UP-0004</td><td>pending@example.com</td><td><span class="st-pend">Pending</span></td><td>none</td><td>0</td><td>0</td><td>0</td></tr><tr><td>UP-0005</td><td>viewer@example.com</td><td><span class="st-active">Active</span></td><td>none</td><td>10</td><td>0</td><td>10</td></tr></tbody></table></div></section>
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section>
+<section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>Account lookup</strong> · Version: <strong>v1 · 28 Nov 2026, 8:43 PM AEDT</strong></p>
+<p class="meta">Universal Portal is a static site. It stores no accounts, passwords, card numbers or payment tokens; registration and account status run over email, and there are no real payments (demo only). Example data on this site uses example.com addresses and is not real. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/sort.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><title>x</title><body>
+<script>
+var pages=["/","/register/","/plans/","/account/","/how-it-works/","/faq/","/terms/","/history/"],out=[],n=0;
+pages.forEach(function(p){var f=document.createElement("iframe");f.width=1200;f.height=400;f.src=p;f.onload=function(){setTimeout(function(){out.push(p+"="+f.contentDocument.documentElement.scrollHeight);if(++n===pages.length)document.title=out.join(",")},800)};document.body.appendChild(f)});
+</script>
