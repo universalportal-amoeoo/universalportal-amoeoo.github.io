@@ -310,8 +310,11 @@ def terms() -> str:
 def history_index() -> str:
     t = tbl(["Version", "Date (Melbourne)", "Change", "Snapshot"], [
         [f"<strong>{VERSION}</strong> (current)", VERSION_DATE,
-         "Hidden Request queue page at /queue/ (noindex, not in the site menu, not in a sitemap). One row per tenant request, with the requester’s full email, privilege and tokens left from the registry (or “not collected”), status, created and updated times in AEDT, and Approve / Reject mailto buttons to the +newtenant inbox. The page is rebuilt by gen_queue.py from on-disk request state.",
+         "Request queue updated: NT-20261128-2157 is closed as a duplicate of NT-20261128-2003. NT-20261128-2003 is unchanged (intake_delivered).",
          f'<a href="/history/{VERSION}/">history/{VERSION}/</a>'],
+        ["v4", "28 Nov 2026, 10:28 PM AEDT",
+         "Hidden Request queue page at /queue/ (noindex, not in the site menu, not in a sitemap). One row per tenant request, with the requester’s full email, privilege and tokens left from the registry (or “not collected”), status, created and updated times in AEDT, and Approve / Reject mailto buttons to the +newtenant inbox. The page is rebuilt by gen_queue.py from on-disk request state.",
+         '<a href="/history/v4/">history/v4/</a>'],
         ["v3", "28 Nov 2026, 10:21 PM AEDT",
          "Client-side login gate on every page (including history snapshots and 404). Username and password are checked in the browser only; a Log out link is in the menu. The login screen only hides pages in the browser; it is not real security.",
          '<a href="/history/v3/">history/v3/</a>'],

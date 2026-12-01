@@ -1,6 +1,6 @@
 """Shared constants for the Universal Portal static site generator."""
-VERSION = "v4"
-VERSION_DATE = "28 Nov 2026, 10:28 PM AEDT"
+VERSION = "v5"
+VERSION_DATE = "1 Dec 2026, 7:05 PM AEDT"
 VERSION_LABEL = f"{VERSION} · {VERSION_DATE}"
 
 SITE_NAME = "Universal Portal"
